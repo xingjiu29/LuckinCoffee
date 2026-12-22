@@ -1,25 +1,24 @@
 #!name = 瑞幸咖啡净化
-#!desc = 内置瑞幸 AES-128-ECB 响应加解密引擎 移除开屏广告、首页顶部轮播广告、首页/菜单页弹窗、我的页促销双卡与横幅广告、菜单页分类间横幅广告、新人/AR营销弹窗、任务推送条、跑马灯及底栏「特惠」角标；支持自定义隐藏首页中部促销三卡片、AI Lucky 悬浮球、首页底部即享商品瀑布流、我的页小幸运与勋章墙、礼品卡及咖啡日历（默认隐藏）。
+#!desc = 内置瑞幸 AES-128-ECB 响应加解密引擎 移除开屏广告、首页顶部轮播广告、首页/菜单页弹窗、我的页促销双卡与横幅广告、菜单页分类间横幅广告、新人/AR营销弹窗、任务推送条、跑马灯及底栏「特惠」角标；支持自定义隐藏首页中部促销三卡片、AI Lucky 悬浮球、首页底部即享商品瀑布流、我的页小幸运与勋章墙、礼品卡及咖啡日历
 #!author = 杏九
 #!homepage = https://t.me/XinG9102
 #!tag = 去广告
 #!icon=
 #!loon_version = 3.5.3(1014)
 
-
 [Argument]
-homePromoCards = switch, true, false, tag=隐藏首页中部促销三卡片, desc=隐藏首页中部领券、联名抽奖与周边促销卡片组
-aiLuckyFloat = switch, true, false, tag=隐藏 AI Lucky 悬浮球, desc=隐藏首页与菜单页右下角的 AI Lucky 悬浮图标与气泡
-homeMallFeed = switch, true, false, tag=隐藏首页底部商品瀑布流, desc=隐藏首页底部的年终大促/热销联名/秒杀即享商品瀑布流
-mineMedalRow = switch, true, false, tag=隐藏我的页小幸运与勋章墙, desc=隐藏我的页「我的小幸运」与「我的勋章墙」模块
-mineGiftCard = switch, true, false, tag=隐藏我的页礼品卡, desc=隐藏我的页「礼品卡」推荐模块
-mineCalendar = switch, true, false, tag=隐藏我的页咖啡日历, desc=隐藏我的页「咖啡日历」打卡模块
+homePromoCards = switch, true, false, tag=首页-中部促销三卡片, desc=隐藏首页中部领券、联名抽奖与周边促销卡片组
+homeMallFeed = switch, true, false, tag=首页-底部商品瀑布流, desc=隐藏首页底部的年终大促/热销联名/秒杀即享商品瀑布流
+aiLuckyFloat = switch, true, false, tag=全局-AI Lucky 悬浮球, desc=隐藏首页与菜单页右下角的 AI Lucky 悬浮图标与气泡
+mineMedalRow = switch, true, false, tag=我的-小幸运与勋章墙, desc=隐藏我的页「我的小幸运」与「我的勋章墙」模块
+mineGiftCard = switch, true, false, tag=我的-礼品卡, desc=隐藏我的页「礼品卡」推荐模块
+mineCalendar = switch, true, false, tag=我的-咖啡日历, desc=隐藏我的页「咖啡日历」打卡模块
 
 [Rewrite]
 ^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/ad\/deviceReport reject
 
 [Script]
-http-response ^https?:\/\/capi\.lkcoffee\.com\/resource\/(m\/(sys\/(config\/value|app\/(adposNew|carousel)|(homePage|menu)\/contactor\/modules|(homePage\/)?common\/modules|visual\/effect\/modules|base\/(myLittleLuck|myMedalWallPreview))|aigc\/showAIButton|eorder\/product\/popHomepageFeedList|activity\/newDormantUser|promotion\/giftCard\/topPage|growUp\/calendarList)|core\/v3\/product\/menuAdditional|user\/task\/taskMenuPushBar|seckill\/ar\/campaignBaseInfo)(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/refs/heads/main/LuckinCoffee.js, requires-body=true, timeout=10, argument={homePromoCards,aiLuckyFloat,homeMallFeed,mineMedalRow,mineGiftCard,mineCalendar}, tag=瑞幸咖啡净化
+http-response ^https?:\/\/capi\.lkcoffee\.com\/resource\/(m\/(sys\/(config\/value|app\/(adposNew|carousel)|(homePage|menu)\/contactor\/modules|(homePage\/)?common\/modules|visual\/effect\/modules|base\/(myLittleLuck|myMedalWallPreview))|aigc\/showAIButton|eorder\/product\/popHomepageFeedList|activity\/newDormantUser|promotion\/giftCard\/topPage|growUp\/calendarList)|core\/v3\/product\/menuAdditional|user\/task\/taskMenuPushBar|seckill\/ar\/campaignBaseInfo)(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/refs/heads/main/LuckinCoffee.js, requires-body=true, timeout=10, argument={homePromoCards,homeMallFeed,aiLuckyFloat,mineMedalRow,mineGiftCard,mineCalendar}, tag=瑞幸咖啡净化
 
 [MitM]
 hostname = capi.lkcoffee.com
