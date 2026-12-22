@@ -14,6 +14,14 @@ mineMedalRow = switch, true, false, tag=我的-小幸运与勋章墙, desc=隐�
 mineGiftCard = switch, true, false, tag=我的-礼品卡, desc=隐藏我的页「礼品卡」推荐模块
 mineCalendar = switch, true, false, tag=我的-咖啡日历, desc=隐藏我的页「咖啡日历」打卡模块
 
+[Rule]
+DOMAIN, netmanager.lkcoffee.com, REJECT
+IP-CIDR, 119.29.29.87/32, REJECT, no-resolve
+IP-CIDR, 119.29.29.89/32, REJECT, no-resolve
+IP-CIDR, 119.29.29.91/32, REJECT, no-resolve
+IP-CIDR, 119.29.29.98/32, REJECT, no-resolve
+IP-CIDR, 119.29.29.99/32, REJECT, no-resolve
+
 [Rewrite]
 ^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/ad\/deviceReport reject
 
@@ -21,4 +29,4 @@ mineCalendar = switch, true, false, tag=我的-咖啡日历, desc=隐藏我的�
 http-response ^https?:\/\/capi\.lkcoffee\.com\/resource\/(m\/(sys\/(config\/value|app\/(adposNew|carousel)|(homePage|menu)\/contactor\/modules|(homePage\/)?common\/modules|visual\/effect\/modules|base\/(myLittleLuck|myMedalWallPreview))|aigc\/showAIButton|eorder\/product\/popHomepageFeedList|activity\/newDormantUser|promotion\/giftCard\/topPage|growUp\/calendarList)|core\/v3\/product\/menuAdditional|user\/task\/taskMenuPushBar|seckill\/ar\/campaignBaseInfo)(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/refs/heads/main/LuckinCoffee.js, requires-body=true, timeout=10, argument={homePromoCards,homeMallFeed,aiLuckyFloat,mineMedalRow,mineGiftCard,mineCalendar}, tag=瑞幸咖啡净化
 
 [MitM]
-hostname = capi.lkcoffee.com
+hostname = capi.lkcoffee.com, capisk.lkcoffee.com
