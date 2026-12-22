@@ -8,7 +8,7 @@
 
 [Argument]
 homePromoCards = switch, true, false, tag=首页-中部促销三卡片, desc=隐藏首页中部领券、联名抽奖与周边促销卡片组
-homeRecommend = switch, true, false, tag=首页-人气推荐, desc=隐藏首页「人气推荐」饮品推荐模块（App 与小程序通用）
+homeRecommend = switch, true, false, tag=首页-人气推荐, desc=隐藏首页「人气推荐」饮品推荐模块
 homeMallFeed = switch, true, false, tag=首页-底部商品瀑布流, desc=隐藏首页底部的年终大促/热销联名/秒杀即享商品瀑布流
 aiLuckyFloat = switch, true, false, tag=全局-AI Lucky 悬浮球, desc=隐藏首页与菜单页右下角的 AI Lucky 悬浮图标与气泡
 mineLittleLuck = switch, true, false, tag=我的-我的小幸运, desc=隐藏我的页「我的小幸运」模块
