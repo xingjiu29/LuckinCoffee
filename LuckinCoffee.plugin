@@ -36,7 +36,8 @@ IP-CIDR, 119.28.28.99/32, REJECT, no-resolve
 ^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/ad\/deviceReport reject
 
 [Script]
-http-response ^https?:\/\/capi(?:sk)?\.lkcoffee\.com\/resource\/(m\/(gatekeeper\/batchmodulecontrol|sys\/(config\/value|app\/(adposNew|carousel)|(homePage|menu)\/contactor\/modules|(homePage\/)?common\/modules|visual\/effect\/modules|base\/myLittleLuck)|aigc\/showAIButton|eorder\/product\/popHomepageFeedList|activity\/newDormantUser|promotion\/giftCard\/topPage|growUp\/calendarList)|core\/(v3\/product\/menuAdditional|v2\/menu\/recommenderScene)|user\/task\/taskMenuPushBar|seckill\/ar\/campaignBaseInfo)(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/refs/heads/main/LuckinCoffee.js, requires-body=true, timeout=10, argument={homePromoCards,homeRecommend,homeMallFeed,aiLuckyFloat,mineLittleLuck,mineGiftCard,mineCalendar}, tag=瑞幸咖啡净化
+http-request ^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/(?:sys\/(?:(?:homePage|menu)\/contactor\/modules|(?:homePage\/)?common\/modules)|user\/alipay\/) script-path=https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/refs/heads/main/LuckinCoffee.js, requires-body=true, timeout=5, tag=瑞幸咖啡登录态同步
+http-response ^https?:\/\/(?:e?capi|capisk)\.lkcoffee\.com\/resource\/(m\/(gatekeeper\/batchmodulecontrol|sys\/(config\/value|app\/(adposNew|carousel)|(homePage|menu)\/contactor\/modules|(homePage\/)?common\/modules|visual\/effect\/modules|base\/myLittleLuck)|aigc\/showAIButton|eorder\/product\/popHomepageFeedList|activity\/newDormantUser|promotion\/giftCard\/topPage|growUp\/calendarList)|core\/(v3\/product\/menuAdditional|v2\/menu\/recommenderScene)|user\/task\/taskMenuPushBar|seckill\/ar\/campaignBaseInfo)(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/refs/heads/main/LuckinCoffee.js, requires-body=true, timeout=10, argument={homePromoCards,homeRecommend,homeMallFeed,aiLuckyFloat,mineLittleLuck,mineGiftCard,mineCalendar}, tag=瑞幸咖啡净化
 
 [MitM]
-hostname = capi.lkcoffee.com, capisk.lkcoffee.com
+hostname = capi.lkcoffee.com, capisk.lkcoffee.com, ecapi.lkcoffee.com
